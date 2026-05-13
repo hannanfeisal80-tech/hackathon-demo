@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SisterLink - Alumni Engagement</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Auth Screen -->
+<div id="authScreen">
+<div class="auth-container">
+<h1 class="logo">Sister<span>Link</span></h1>
+<p class="tagline">Connect. Mentor. Grow. Together.</p>
+<input type="text" id="name" placeholder="Full Name" aria-label="Full Name">
+<input type="email" id="email" placeholder="Email" aria-label="Email">
+<select id="cohort" aria-label="Cohort">
+<option value="">Select Cohort</option>
+<option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option>
+</select>
+<input type="text" id="skills" placeholder="Skills: Teaching, Web Dev, etc." aria-label="Skills">
+<button onclick="login()">Join Community</button>
+<p class="note">Demo: Any email works. Data saves locally.</p>
+</div>
+</div>
+
+<!-- Main App -->
+<div id="appScreen" class="hidden">
+<header>
+<div class="logo">Sister<span>Link</span></div>
+<nav>
+<button class="tab-btn active" onclick="showTab('directory')">Directory</button>
+<button class="tab-btn" onclick="showTab('opportunities')">Opportunities</button>
+<button class="tab-btn" onclick="showTab('groups')">Groups</button>
+<button class="tab-btn" onclick="showTab('mentorship')">Mentorship</button>
+<button class="tab-btn" onclick="showTab('events')">Events</button>
+</nav>
+<button class="danger" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+<!-- Directory -->
+<div id="directory" class="tab-content active">
+<div class="card">
+<h2>Alumni Directory</h2>
+<input type="text" id="searchAlumni" placeholder="Search by name, skill, cohort..." onkeyup="filterAlumni()">
+<div id="alumniList"></div>
+</div>
+</div>
+
+<!-- Opportunities -->
+<div id="opportunities" class="tab-content">
+<div class="grid">
+<div class="card">
+<h3>Post Opportunity</h3>
+<select id="oppType">
+<option>Job</option><option>Mentorship</option><option>Event</option><option>Resource</option>
+</select>
+<input type="text" id="oppTitle" placeholder="Title">
+<textarea id="oppDesc" placeholder="Description"></textarea>
+<button onclick="postOpportunity()">Post</button>
+</div>
+<div class="card">
+<h3>Latest Opportunities</h3>
+<div id="opportunitiesList"></div>
+</div>
+</div>
+</div>
+
+<!-- Groups -->
+<div id="groups" class="tab-content">
+<div class="grid">
+<div class="card">
+<h3>Groups</h3>
+<div id="groupsList"></div>
+</div>
+<div class="card">
+<h3>Create Group</h3>
+<input type="text" id="groupName" placeholder="Group Name">
+<textarea id="groupDesc" placeholder="Description"></textarea>
+<button onclick="createGroup()">Create</button>
+</div>
+</div>
+</div>
+
+<!-- Mentorship -->
+<div id="mentorship" class="tab-content">
+<div class="grid">
+<div class="card">
+<h3>Find a Mentor</h3>
+<p>Connect with alumni who can guide you. Build peer mentorship and leadership.</p>
+<button onclick="requestMentorship()">Request Mentorship</button>
+</div>
+<div class="card">
+<h3>Your Requests</h3>
+<div id="mentorshipList"></div>
+</div>
+</div>
+</div>
+
+<!-- Events -->
+<div id="events" class="tab-content">
+<div class="card">
+<h3>Upcoming Events</h3>
+<div id="eventsList"></div>
+</div>
+</div>
+</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
